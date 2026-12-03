@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Client | Year 8 + Български 6. клас</title>
+<style>
+:root{--bg:#0d0f14;--panel:#151820;--panel2:#1b202b;--line:#292f3b;--green:#19d879;--green2:#08b965;--text:#f3f5f8;--muted:#9ba4b4;--purple:#9a73ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202a35 0%,#10131a 48%,#0b0d12 100%);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.top{height:58px;border-bottom:1px solid #252a34;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0b0d12;position:sticky;top:0;z-index:5}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--green)}.topright{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:74px 230px minmax(0,1fr);min-height:calc(100vh - 58px)}
+.rail{background:#0b0d12;border-right:1px solid #222733;display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:18px}.rail div{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#aab2c0;font-size:20px;background:#151820}.rail .active{color:#07150e;background:var(--green);box-shadow:0 0 22px #19d87955}
+.side{padding:24px 14px;border-right:1px solid #242a35;background:#10131a}.side h3{font-size:11px;color:#7e899a;letter-spacing:1.6px;margin:5px 10px 12px}.subject{width:100%;border:0;background:transparent;color:#c5cbd5;padding:11px 12px;text-align:left;border-radius:9px;cursor:pointer;margin:2px 0;font-size:14px}.subject:hover,.subject.selected{background:#1b2425;color:#fff}.subject.selected{box-shadow:inset 3px 0 var(--green)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:10px}
+main{padding:30px clamp(18px,4vw,54px);max-width:1250px;width:100%;margin:auto}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:8px 0 22px}.heading h1{font-size:clamp(25px,4vw,36px);margin:0;letter-spacing:-.8px}.sub{color:var(--muted);margin-top:5px}.online{color:#b5c0ce;font-size:12px;background:#171c25;border:1px solid #2b3340;padding:7px 11px;border-radius:20px;white-space:nowrap}.online b{color:var(--green)}
+.hero{border:1px solid #303746;border-radius:17px;background:linear-gradient(110deg,#141923,#10151d 58%,#15251f);padding:24px;position:relative;overflow:hidden;box-shadow:0 12px 40px #0005}.hero:after{content:"✦";position:absolute;right:9%;top:-35px;font-size:180px;color:#ffffff08}.hero h2{margin:0 0 5px;font-size:20px}.hero p{margin:0;color:#aeb8c7}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chip{font-size:11px;color:#b9c3d1;background:#202733;border:1px solid #303947;padding:5px 9px;border-radius:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:18px;margin-top:20px}.card{background:linear-gradient(145deg,#191e28,#141820);border:1px solid #2b3240;border-radius:15px;padding:22px;box-shadow:0 8px 25px #0003}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.cardhead h3{margin:0;font-size:14px}.tag{color:var(--green);font-size:11px;font-weight:700;background:#123324;padding:5px 9px;border-radius:20px}.qcount{color:#8792a3;font-size:12px;margin-top:12px}.question{font-size:21px;font-weight:700;line-height:1.35;margin:18px 0}.hint{font-size:13px;color:var(--muted);margin:-8px 0 16px}.answers{display:grid;gap:9px}.answer{border:1px solid #343d4b;background:#1a202a;color:#e8edf4;text-align:left;padding:12px 14px;border-radius:10px;cursor:pointer;font-size:14px;transition:.15s}.answer:hover{border-color:var(--green);background:#1b2b26}.answer.correct{border-color:var(--green);background:#123a28}.answer.wrong{border-color:#ed6b74;background:#3a2026}.feedback{min-height:28px;margin-top:12px;font-size:13px;color:#aab5c5}.feedback.good{color:#45e89a}.feedback.bad{color:#ff9299}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:1px solid #3a4351;background:#202733;color:#e9edf4;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}.btn:hover{border-color:#657184}.btn.primary{background:linear-gradient(100deg,#16c96f,#08ad5c);color:#06160d;border:0;box-shadow:0 5px 18px #0acb7040}.btn.translate{border-color:#7256bc;color:#c9b9ff;background:#211c32}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stat{font-size:35px;font-weight:800;margin:8px 0 0}.stat small{font-size:13px;color:var(--muted);font-weight:500}.progress{height:7px;border-radius:20px;background:#2a303b;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .25s}.mini{color:var(--muted);font-size:13px}.topiclist{display:grid;gap:10px;margin-top:15px}.topic{display:flex;justify-content:space-between;color:#c3ccd8;font-size:13px;border-bottom:1px solid #2a303b;padding-bottom:9px}.topic b{color:#eaf1f8;font-weight:600}.foot{color:#687384;font-size:11px;margin-top:22px}
+@media(max-width:850px){.layout{grid-template-columns:58px 1fr}.side{grid-column:2;border-right:0;border-bottom:1px solid #242a35;padding:12px;display:flex;gap:5px;overflow-x:auto}.side h3{display:none}.subject{white-space:nowrap;width:auto}.rail{grid-row:1 / span 2}.grid{grid-template-columns:1fr}main{grid-column:2;padding:22px 14px}.top{padding:0 14px}}
+@media(max-width:520px){.online{display:none}.heading{display:block}.question{font-size:18px}.card{padding:17px}}
+
+/* Lunar-inspired launcher graphics */
+.homeview{display:none}
+.homeview.show{display:block}
+.launcher-hero{min-height:255px;border:1px solid #303746;border-radius:18px;overflow:hidden;position:relative;padding:30px;background:radial-gradient(circle at 78% 45%,#1d5b48 0,#17372f 18%,transparent 42%),linear-gradient(115deg,#10151e,#111c1b 65%,#142b22);box-shadow:0 16px 45px #0007}
+.launcher-hero:before{content:"";position:absolute;width:270px;height:270px;right:9%;top:-35px;border:1px solid #7dffbd25;border-radius:50%;box-shadow:0 0 0 24px #7dffbd08,0 0 0 55px #7dffbd06}
+.launcher-hero:after{content:"✦  ✧  ·  ✦";position:absolute;right:8%;top:20px;color:#c5ffe455;font-size:30px;letter-spacing:24px;transform:rotate(-12deg)}
+.launcher-copy{position:relative;z-index:1;max-width:560px}.launcher-copy h1{font-size:clamp(30px,5vw,48px);line-height:1.04;margin:12px 0}.launcher-copy p{color:#bdc9c8;max-width:470px}
+.launch-btn{margin-top:16px;border:0;border-radius:10px;padding:15px 28px;background:linear-gradient(100deg,#20df7b,#0ab85e);color:#062012;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 30px #10d97855}
+.launch-orbit{position:absolute;right:13%;top:52px;font-size:88px;filter:drop-shadow(0 10px 20px #0009);transform:rotate(-12deg)}
+.home-section{margin:24px 0 10px;display:flex;align-items:center;justify-content:space-between;color:#cbd4df;font-weight:800}
+.home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.home-tile{min-height:125px;text-align:left;border:1px solid #2c3542;border-radius:13px;padding:16px;background:linear-gradient(145deg,#1b222d,#141922);color:#f3f6fa;cursor:pointer;position:relative;overflow:hidden;transition:.18s}
+.home-tile:hover{transform:translateY(-3px);border-color:#19d879;box-shadow:0 9px 24px #0005}
+.tile-icon{font-size:30px;display:block;margin-bottom:10px;filter:drop-shadow(0 4px 8px #0008)}
+.tile-name{font-weight:800}.tile-sub{font-size:11px;color:#9da9b9;margin-top:3px}
+.question-art{height:150px;border-radius:13px;margin:14px 0 12px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#254b40,#17222b 62%,#111720);border:1px solid #34463f}
+.question-art:before,.question-art:after{content:"";position:absolute;border:1px solid #a6ffd322;border-radius:50%;width:180px;height:180px}
+.question-art:after{width:240px;height:240px}
+.art-symbol{font-size:64px;z-index:1;filter:drop-shadow(0 8px 12px #0009);animation:floaty 4s ease-in-out infinite}
+.art-caption{position:absolute;bottom:10px;left:13px;font-size:10px;letter-spacing:1.5px;color:#b9d7c8;text-transform:uppercase;z-index:2}
+@keyframes floaty{50%{transform:translateY(-7px) rotate(3deg)}}
+.nav-home{border:1px solid #29313e;background:#171d27;color:#cbd5e1;border-radius:9px;padding:9px 12px;cursor:pointer}
+.nav-home.active{background:#123a28;border-color:#19d879;color:#fff}
+@media(max-width:850px){.home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.launch-orbit{right:4%;font-size:65px;opacity:.8}}
+@media(max-width:520px){.home-tiles{grid-template-columns:1fr 1fr}.launch-orbit{right:5%;top:20px;font-size:48px}.launcher-hero{padding:22px}.launcher-copy{max-width:75%}.question-art{height:125px}}
+
+.rail{position:sticky;top:58px;height:calc(100vh - 58px);z-index:3}
+.rail-btn{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:12px;display:grid;place-items:center;color:#aab2c0;font-size:20px;background:#151820;cursor:pointer;transition:transform .16s,background .16s,color .16s,box-shadow .16s}
+.rail-btn:hover{color:#fff;background:#222b37;transform:translateY(-2px)}
+.reduce-motion *{animation:none!important;transition:none!important}.rail-btn.active{color:#07150e;background:var(--green);box-shadow:0 0 22px #19d87955}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:#05070bc9;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}
+.overlay.open{display:flex}
+.dialog{width:min(650px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#1b222d,#11161e);border:1px solid #354050;border-radius:18px;padding:23px;box-shadow:0 25px 90px #000b}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.dialog-head h2{margin:0;font-size:22px}
+.close-dialog{border:1px solid #3a4351;background:#202733;color:#e9edf4;border-radius:9px;padding:8px 12px;cursor:pointer}
+.progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.progress-tile{background:#121923;border:1px solid #2c3542;border-radius:12px;padding:14px}
+.progress-tile b{display:block;margin-bottom:5px}
+.progress-tile span{font-size:12px;color:#a8b4c4}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #2b3340}
+.setting-row:last-child{border-bottom:0}
+.setting-row p{margin:2px 0 0;color:#9ba8b8;font-size:12px}
+.setting-switch{accent-color:#19d879;width:18px;height:18px}
+@media(max-width:850px){.rail{position:sticky;top:58px}.progress-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="top"><div class="brand">◉ STUDY<span>CLIENT</span></div><button class="nav-home active" id="homeBtn">⌂ Home</button><div class="topright">✦ YEAR 8 REVISION &nbsp;|&nbsp; <b style="color:#19d879">●</b> READY</div></header>
+<div class="layout">
+<aside class="rail" aria-label="Main navigation">
+<button class="rail-btn active" id="railHome" title="Home" aria-label="Home">⌂</button>
+<button class="rail-btn" id="railClasses" title="Classes" aria-label="Classes">▤</button>
+<button class="rail-btn" id="railProgress" title="Progress and achievements" aria-label="Progress and achievements">◇</button>
+<button class="rail-btn" id="railSettings" title="Settings" aria-label="Settings">⚙</button>
+</aside>
+<nav class="side"><h3>YOUR CLASSES</h3><div id="subjects"></div></nav>
+<main>
+<section class="homeview show" id="homeView">
+  <div class="launcher-hero">
+    <div class="launcher-copy">
+      <div class="eyebrow">STUDY CLIENT • LAUNCHPAD</div>
+      <h1>Good evening,<br>future genius.</h1>
+      <p>Your learning universe is ready. Pick a class, launch a practice session, and keep your streak alive.</p>
+      <button class="launch-btn" id="launchRandom">▶ LAUNCH STUDY SESSION</button>
+    </div>
+    <div class="launch-orbit">🚀</div>
+  </div>
+  <div class="home-section"><span>YOUR CLASSES</span><span class="mini">Choose a subject to launch</span></div>
+  <div class="home-tiles" id="homeTiles"></div>
+  <div class="home-section"><span>QUICK ACCESS</span><span class="mini">Always unlimited practice</span></div>
+  <div class="card"><b>∞ Random question generator</b><p class="mini">Each class has a rotating question bank, fresh question visuals, instant feedback and a refresh button whenever you want a new challenge.</p></div>
+</section>
+<section id="studyView">
+<div class="eyebrow">WELCOME BACK, STUDENT</div>
+<div class="heading"><div><h1 id="subjectTitle">English Language & Literature</h1><div class="sub" id="subjectSub">Build skills one question at a time.</div></div><div class="online">● <b>STUDY MODE</b></div></div>
+<section class="hero"><h2>Ready for another round?</h2><p>Fresh questions, instant feedback, and no question limit. Change the question whenever you like.</p><div class="chips"><span class="chip">↻ RANDOM QUESTIONS</span><span class="chip">✓ INSTANT MARKING</span><span class="chip">∞ KEEP PRACTISING</span></div></section>
+<div class="grid">
+<section class="card">
+<div class="cardhead"><h3>QUESTION</h3><span class="tag" id="levelTag">PRACTICE</span></div>
+<div class="qcount" id="qcount">Question 1 · English</div>
+<div class="question-art" id="questionArt"><span class="art-symbol">📚</span><span class="art-caption">VISUAL QUESTION</span></div><div class="question" id="question">Loading question…</div>
+<div class="hint" id="hint"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions">
+<button class="btn primary" id="nextBtn">Next question →</button>
+<button class="btn" id="refreshBtn">↻ Refresh question</button>
+<button class="btn translate" id="translateBtn" hidden>Translate</button>
+</div>
+</section>
+<aside class="card">
+<div class="cardhead"><h3>YOUR PROGRESS</h3><span class="tag">LIVE</span></div>
+<div class="stat" id="score">0 <small>/ 0 correct</small></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="mini" id="accuracy">Answer a question to start tracking.</div>
+<div class="topiclist" id="topics"></div>
+<div class="actions"><button class="btn" id="resetBtn">Reset score</button></div>
+</aside>
+</div>
+<div class="foot">STUDYCLIENT • Questions are selected and varied locally in your browser. Translation reveals the English meaning for language practice.</div>
+</section></main></div>
+
+<div class="overlay" id="progressOverlay" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="progressTitle">◇ Progress & achievements</h2><button class="close-dialog" data-close="progressOverlay">✕ Close</button></div>
+  <p class="mini">Your practice results for this browser session. Keep answering to build your stats.</p>
+  <div class="progress-grid" id="progressGrid"></div>
+ </div>
+</div>
+<div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="settingsTitle">⚙ Study Client settings</h2><button class="close-dialog" data-close="settingsOverlay">✕ Close</button></div>
+  <div class="setting-row"><div><b>Reduce animations</b><p>Turn off floating question artwork and hover movement.</p></div><input class="setting-switch" id="reduceMotion" type="checkbox"></div>
+  <div class="setting-row"><div><b>Reset current subject</b><p>Clear this subject's score and question history.</p></div><button class="btn" id="settingsReset">Reset</button></div>
+  <div class="setting-row"><div><b>About</b><p>Study Client · Lunar-inspired revision launcher.</p></div><span class="tag">v2.0</span></div>
+ </div>
+</div>
+<script>
+const banks={
+"English Language & Literature":{
+sub:"Grammar · spelling · vocabulary · pronunciation · reading",
+topics:["Grammar and sentence structure","Spelling and vocabulary","Reading comprehension","Pronunciation and word stress"],
+items:[
+{q:"Which sentence uses the apostrophe correctly?",a:["The dogs bone was missing.","The dog's bone was missing.","The dogs' bone's was missing."],c:1,e:"The apostrophe shows that the bone belongs to one dog."},
+{q:"Choose the correct spelling.",a:["Necessary","Neccessary","Necesary"],c:0,e:"Necessary has one c and two s letters."},
+{q:"Which word is an adverb in: “She spoke quietly to the class”?",a:["She","spoke","quietly"],c:2,e:"Quietly describes how she spoke."},
+{q:"Which sentence is written in the past tense?",a:["I walk to school.","I walked to school.","I will walk to school."],c:1,e:"Walked is the past-tense form."},
+{q:"What does “reluctant” mean?",a:["Unwilling or hesitant","Very excited","Extremely noisy"],c:0,e:"Reluctant means not wanting to do something."},
+{q:"Choose the best synonym for “enormous”.",a:["Tiny","Huge","Ordinary"],c:1,e:"Huge is a synonym of enormous."},
+{q:"Which is a complex sentence?",a:["The sun set, and it got dark.","Although it rained, we played outside.","The bright red ball."],c:1,e:"It contains a subordinate clause beginning with although."},
+{q:"In the word “photograph”, which syllable is stressed?",a:["PHO","TO","GRAPH"],c:0,e:"The usual pronunciation stresses the first syllable: PHO-to-graph."},
+{q:"Read: “Mina checked the dark hallway twice before entering.” What can you infer?",a:["Mina feels completely relaxed.","Mina may be nervous or cautious.","Mina is looking for a snack."],c:1,e:"Checking twice suggests caution or uncertainty."},
+{q:"Which punctuation mark best completes this sentence: “What an incredible goal__”",a:["?","!",";"],c:1,e:"An exclamation mark shows strong feeling."}
+]},
+"Dutch Phase 2":{
+sub:"Tegenstellingen · want/omdat · adjectieven · de/het · werkwoorden · kleding",
+topics:["Tegenstellingen (opposites)","Want / omdat","Adjectieven","De / het","Werkwoorden and sentence building"],
+items:[
+{q:"Wat is het tegenovergestelde van ‘groot’?",en:"What is the opposite of ‘big’?",a:["klein","lang","breed"],c:0,e:"‘Klein’ means small."},
+{q:"Kies het juiste woord: Ik blijf thuis, ___ ik ziek ben.",en:"Choose the right word: I am staying home because I am ill.",a:["want","omdat","maar"],c:1,e:"Use ‘omdat’ for because. The verb goes to the end of the clause."},
+{q:"Welk lidwoord hoort bij ‘boek’?",en:"Which article goes with ‘book’?",a:["de","het","een de"],c:1,e:"It is ‘het boek’."},
+{q:"Wat is het bijvoeglijk naamwoord? ‘De mooie jas is nieuw.’",en:"Which word is the adjective? ‘The beautiful coat is new.’",a:["jas","mooie","is"],c:1,e:"‘Mooie’ describes the coat."},
+{q:"Wat is de juiste vorm? ‘Hij ___ voetbal.’",en:"Choose the correct verb form: ‘He plays football.’",a:["speel","speelt","spelen"],c:1,e:"With ‘hij’, the verb is ‘speelt’."},
+{q:"Wat is het tegenovergestelde van ‘duur’?",en:"What is the opposite of ‘expensive’?",a:["goedkoop","moeilijk","zwaar"],c:0,e:"‘Goedkoop’ means cheap."},
+{q:"Welke zin is correct?",en:"Which sentence is correct?",a:["Ik heb een rode jas.","Ik een jas rode heb.","Een jas ik heb rode."],c:0,e:"The normal word order is subject + verb + the rest."},
+{q:"Welke kleding draag je aan je voeten?",en:"Which item of clothing do you wear on your feet?",a:["een sjaal","schoenen","een trui"],c:1,e:"‘Schoenen’ means shoes."}
+]},
+"French Phase 2":{
+sub:"Compréhension · vocabulaire · grammaire · verbes · notre planète",
+topics:["Reading comprehension","Vocabulary","Articles and adjectives","Present-tense verbs"],
+items:[
+{q:"Que veut dire « protéger » ?",en:"What does « protéger » mean?",a:["to protect","to pollute","to forget"],c:0,e:"« Protéger » means to protect."},
+{q:"Complète : Nous ___ à l'école.",en:"Complete: We ___ to school.",a:["vais","va","allons"],c:2,e:"« Nous allons » is the correct form of aller."},
+{q:"Quel est le contraire de « propre » ?",en:"What is the opposite of « clean »?",a:["sale","joli","rapide"],c:0,e:"« Sale » means dirty."},
+{q:"Choisis le bon article : ___ planète",en:"Choose the correct article: ___ planet.",a:["le","la","un"],c:1,e:"« Planète » is feminine: la planète."},
+{q:"Que signifie « les déchets » ?",en:"What does « les déchets » mean?",a:["waste / rubbish","the oceans","the trees"],c:0,e:"« Les déchets » means waste or rubbish."},
+{q:"Complète : Je ___ de l'eau.",en:"Complete: I ___ water.",a:["bois","boit","boivent"],c:0,e:"« Je bois » is the correct form of boire."},
+{q:"Lis : « Léa prend le vélo parce que c'est bon pour la planète. » Pourquoi prend-elle le vélo ?",en:"Read: Léa takes her bike because it is good for the planet. Why does she take the bike?",a:["Parce qu'il neige.","Parce que c'est bon pour la planète.","Parce qu'elle n'a pas de vélo."],c:1,e:"The text says it is good for the planet."}
+]},
+"Integrated Humanities":{
+sub:"Population · population growth · China’s one-child policy",
+topics:["Population growth","Causes and effects","China case study","Social and economic change"],
+items:[
+{q:"What does population growth mean?",a:["The number of people in an area increases.","Everyone moves to one city.","The average age becomes zero."],c:0,e:"Population growth is an increase in the number of people."},
+{q:"Which two factors directly affect natural population change?",a:["Birth rate and death rate","Rainfall and temperature","Exports and imports"],c:0,e:"Natural change compares births with deaths."},
+{q:"What was the main aim of China's one-child policy?",a:["To increase the birth rate","To slow population growth","To encourage everyone to move"],c:1,e:"The policy aimed to reduce the rate of population growth."},
+{q:"What is an ageing population?",a:["A population with a growing proportion of older people","A population with only children","A population that never changes"],c:0,e:"An ageing population has a higher share of older people."},
+{q:"Name one possible economic challenge of an ageing population.",a:["More pressure on pensions and healthcare","No need for hospitals","An automatic rise in school numbers"],c:0,e:"A larger older population can increase demand for pensions and healthcare."},
+{q:"What does migration mean?",a:["Movement of people from one place to another","The number of babies born","The number of roads built"],c:0,e:"Migration is the movement of people."}
+]},
+"Integrated Sciences":{
+sub:"Digestion · nutrients · food groups · nutrient deficiencies",
+topics:["Digestive system","Nutrients and their functions","Deficiency symptoms","Balanced nutrition"],
+items:[
+{q:"Which nutrient is the body's main source of energy?",a:["Carbohydrates","Vitamins","Water"],c:0,e:"Carbohydrates are an important energy source."},
+{q:"Which nutrient is needed for growth and tissue repair?",a:["Protein","Fibre","Vitamin C"],c:0,e:"Protein helps the body grow and repair tissues."},
+{q:"Where does most nutrient absorption happen?",a:["Small intestine","Oesophagus","Mouth"],c:0,e:"The small intestine absorbs most digested nutrients."},
+{q:"A person with a lack of vitamin C may develop which condition?",a:["Scurvy","Rickets","Night blindness"],c:0,e:"Vitamin C deficiency can cause scurvy."},
+{q:"What is the role of fibre in the diet?",a:["Helps food move through the digestive system","Builds bones directly","Carries oxygen in the blood"],c:0,e:"Fibre supports healthy movement through the gut."},
+{q:"Which organ produces bile?",a:["Liver","Stomach","Large intestine"],c:0,e:"The liver produces bile, which helps with fat digestion."},
+{q:"Which vitamin helps the body absorb calcium and supports healthy bones?",a:["Vitamin D","Vitamin C","Vitamin B12"],c:0,e:"Vitamin D helps the body absorb calcium."}
+]},
+"Mathematics":{
+sub:"Year 8 algebra · expressions · expanding · factorising · equations · sequences",
+topics:["Collecting like terms","Multiplying and dividing terms","Expanding and factorising","Substitution and equations","Linear sequences"],
+items:[
+{q:"Simplify: 4x + 3x",a:["7x","7x²","12x"],c:0,e:"Collect the coefficients: 4 + 3 = 7."},
+{q:"Simplify: 9a − 4a + 2",a:["5a + 2","7a","5a + 2a"],c:0,e:"9a − 4a = 5a. The constant 2 stays."},
+{q:"Expand: 3(x + 4)",a:["3x + 12","3x + 4","x + 12"],c:0,e:"Multiply both terms inside the bracket by 3."},
+{q:"Factorise: 6x + 12",a:["6(x + 2)","3(2x + 12)","6(x + 12)"],c:0,e:"The highest common factor is 6."},
+{q:"Solve: x + 7 = 15",a:["x = 8","x = 22","x = 7"],c:0,e:"Subtract 7 from both sides."},
+{q:"Solve: 3x = 21",a:["x = 7","x = 18","x = 24"],c:0,e:"Divide both sides by 3."},
+{q:"If a = 4, find 2a + 5.",a:["13","18","9"],c:0,e:"Substitute 4: 2 × 4 + 5 = 13."},
+{q:"What is the next term? 5, 8, 11, 14, …",a:["17","16","18"],c:0,e:"The sequence increases by 3 each time."},
+{q:"Simplify: 4p × 3",a:["12p","7p","12p²"],c:0,e:"Multiply the numbers: 4 × 3 = 12."},
+{q:"Solve: 2x + 3 = 11",a:["x = 4","x = 7","x = 5"],c:0,e:"Subtract 3 to get 2x = 8, then divide by 2."}
+]},
+"Bulgarian · 6. клас":{
+sub:"Български език · правопис · граматика · четене с разбиране",
+topics:["Части на речта","Съществителни и прилагателни имена","Глаголи и времена","Правопис и пунктуация","Четене с разбиране"],
+items:[
+{q:"Коя дума е съществително име?",en:"Which word is a noun?",a:["красив","ученик","тичам"],c:1,e:"„Ученик“ назовава лице, затова е съществително име."},
+{q:"Коя дума е прилагателно име?",en:"Which word is an adjective?",a:["син","маса","чета"],c:0,e:"„Син“ назовава признак на предмет."},
+{q:"В кое време е глаголът „пиша“?",en:"What tense is the verb „пиша“ (I write)?",a:["сегашно време","минало свършено време","бъдеще време"],c:0,e:"„Пиша“ е форма за сегашно време."},
+{q:"Кое изречение е въпросително?",en:"Which sentence is a question?",a:["Днес е слънчево.","Къде остави книгата?","Колко хубав ден!"],c:1,e:"Въпросителното изречение задава въпрос и завършва с въпросителен знак."},
+{q:"Коя е правилната форма?",en:"Which spelling is correct?",a:["училище","училищее","оучилище"],c:0,e:"Правилното изписване е „училище“."},
+{q:"Коя дума е синоним на „смел“?",en:"Which word is a synonym of „brave“?",a:["храбър","страхлив","мълчалив"],c:0,e:"„Храбър“ има близко значение до „смел“."},
+{q:"Кое е подлогът в изречението „Децата играят в парка.“?",en:"What is the subject in “The children play in the park”?",a:["Децата","играят","в парка"],c:0,e:"„Децата“ извършват действието."},
+{q:"Кой знак поставяме в края на съобщително изречение?",en:"Which punctuation mark ends a statement?",a:["точка","въпросителен знак","запетая"],c:0,e:"Съобщителното изречение обикновено завършва с точка."},
+{q:"Коя дума е глагол?",en:"Which word is a verb?",a:["планина","пее","весел"],c:1,e:"„Пее“ назовава действие."},
+{q:"Какво означава „щедър“?",en:"What does „щедър“ mean?",a:["който обича да споделя и да дава","който винаги закъснява","който се страхува от всичко"],c:0,e:"Щедър е човек, който дава и споделя с желание."}
+]},
+"PHE / Fitness":{
+sub:"Fitness components · cardiovascular system · bones · muscles · training",
+topics:["Health- and skill-related fitness","Heart rate and recovery","Skeletal system","Muscular system","Warm-up and cool-down"],
+items:[
+{q:"Which is a skill-related fitness component?",a:["Agility","Body composition","Flexibility"],c:0,e:"Agility is skill-related fitness."},
+{q:"What does bpm stand for?",a:["Beats per minute","Breaths per metre","Body power measurement"],c:0,e:"Heart rate is measured in beats per minute."},
+{q:"Which bone is in the upper arm?",a:["Humerus","Femur","Tibia"],c:0,e:"The humerus is the upper-arm bone."},
+{q:"Which muscle is at the front of the upper arm?",a:["Biceps","Triceps","Hamstrings"],c:0,e:"The biceps are at the front of the upper arm."},
+{q:"Which joint is found at the knee?",a:["Hinge joint","Ball-and-socket joint","Pivot joint"],c:0,e:"The knee mainly works as a hinge joint."},
+{q:"What is the first stage of a warm-up?",a:["Pulse-raising activity","Static stretching","Cool-down"],c:0,e:"Begin with gentle movement that gradually raises heart and breathing rates."},
+{q:"What is the purpose of a cool-down?",a:["To help the body gradually recover","To make the heart rate rise quickly","To replace the warm-up"],c:0,e:"A cool-down gradually reduces activity and supports recovery."}
+]}
+};
+let current="English Language & Literature", currentItem=null, asked=0, correct=0, answered=false, translated=false, used=new Set();
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+
+const subjectIcons={
+"English Language & Literature":"📖","Dutch Phase 2":"🚲","French Phase 2":"🗼",
+"Integrated Humanities":"🌏","Integrated Sciences":"🧬","Mathematics":"➗",
+"Bulgarian · 6. клас":"📚","PHE / Fitness":"🏅"
+};
+function showHome(){
+ $("homeView").classList.add("show");$("studyView").style.display="none";
+ $("homeBtn").classList.add("active");
+}
+function showStudy(){
+ $("homeView").classList.remove("show");$("studyView").style.display="block";
+ $("homeBtn").classList.remove("active");
+}
+function buildHomeTiles(){
+ $("homeTiles").innerHTML=Object.keys(banks).map(s=>`<button class="home-tile" data-home-sub="${s}"><span class="tile-icon">${subjectIcons[s]||"✨"}</span><div class="tile-name">${s}</div><div class="tile-sub">${banks[s].sub}</div></button>`).join("");
+ document.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>selectSubject(b.dataset.homeSub));
+}
+function selectSubject(s){
+ current=s;asked=0;correct=0;used.clear();
+$("railHome").onclick=()=>{showHome();setRailActive("railHome")};
+$("railClasses").onclick=showClasses;
+$("railProgress").onclick=()=>{setRailActive("railProgress");showProgress()};
+$("railSettings").onclick=()=>{setRailActive("railSettings");openOverlay("settingsOverlay")};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeOverlay(b.dataset.close));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeOverlay(o.id)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>closeOverlay(o.id))});
+$("settingsReset").onclick=()=>{asked=0;correct=0;used.clear();renderStats();loadQuestion();closeOverlay("settingsOverlay");setRailActive("railClasses")};
+$("reduceMotion").onchange=e=>document.body.classList.toggle("reduce-motion",e.target.checked);
+$("homeBtn").onclick=()=>{showHome();setRailActive("railHome")};
+$("launchRandom").onclick=()=>{const names=Object.keys(banks);selectSubject(names[Math.floor(Math.random()*names.length)])};
+renderSubjects();buildHomeTiles();renderStats();loadQuestion();showStudy();
+}
+function visualForSubject(){
+ const icons={
+ "English Language & Literature":["📖","WORD LAB"],
+ "Dutch Phase 2":["🇳🇱","TAAL TRAINING"],
+ "French Phase 2":["🇫🇷","LANGUE LAB"],
+ "Integrated Humanities":["🌏","WORLD EXPLORER"],
+ "Integrated Sciences":["🧬","SCIENCE LAB"],
+ "Mathematics":["∑","MATH ZONE"],
+ "Bulgarian · 6. клас":["🇧🇬","БЪЛГАРСКИ"],
+ "PHE / Fitness":["🏃","FITNESS ARENA"]
+ };
+ const pair=icons[current]||["✨","STUDY MODE"];
+ const q=(currentItem?.q||"").toLowerCase();
+ const visualRules=[
+  [/apostrophe|punctuation|sentence|comma|question mark|exclamation/ ,"✍️","PUNCTUATION"],
+  [/spell|word|synonym|opposite|adjective|verb|noun|vocabulary/ ,"🔤","WORD POWER"],
+  [/read:|infer|passage|meaning|author|text/ ,"🔎","READING CLUE"],
+  [/stress|pronounc|syllable|sound/ ,"🗣️","SAY IT OUT LOUD"],
+  [/china|population|migration|birth rate|ageing/ ,"🌏","PEOPLE & PLACES"],
+  [/nutrient|vitamin|digestion|intestine|protein|fibre/ ,"🥦","BODY SCIENCE"],
+  [/solve|equation|simplify|factorise|expand|sequence|algebra|\d+x|\d+a/ ,"🧮","MATH CHALLENGE"],
+  [/bone|muscle|joint|heart rate|fitness|warm-up|cool-down/ ,"🦴","HUMAN BODY"]
+ ];
+ const match=visualRules.find(r=>r[0].test(q));
+ const chosen=match?[match[1],match[2]]:pair;
+ const art=$("questionArt");
+ art.innerHTML=`<span class="art-symbol">${chosen[0]}</span><span class="art-caption">${chosen[1]} · QUESTION VISUAL</span>`;
+}
+
+function setRailActive(id){
+ ["railHome","railClasses","railProgress","railSettings"].forEach(x=>$(x).classList.toggle("active",x===id));
+}
+function closeOverlay(id){$(id).classList.remove("open")}
+function openOverlay(id){$(id).classList.add("open")}
+function showProgress(){
+ const names=Object.keys(banks);
+ $("progressGrid").innerHTML=names.map(s=>{
+   const isCurrent=s===current;
+   const total=isCurrent?asked:0, right=isCurrent?correct:0;
+   return `<div class="progress-tile"><b>${subjectIcons[s]||"✨"} ${s}</b><span>${total?`${right}/${total} correct · ${Math.round(right/total*100)}% accuracy`:"No answers recorded in this session"}</span></div>`;
+ }).join("");
+ openOverlay("progressOverlay");
+}
+function showClasses(){
+ showStudy();setRailActive("railClasses");
+ const side=document.querySelector(".side");
+ side.scrollIntoView({behavior:"smooth",block:"nearest"});
+ side.style.boxShadow="inset 0 0 0 1px #19d879";
+ setTimeout(()=>side.style.boxShadow="",1100);
+}
+function renderSubjects(){
+ $("subjects").innerHTML=Object.keys(banks).map(s=>`<button class="subject ${s===current?'selected':''}" data-sub="${s}"><span class="dot"></span>${s}</button>`).join("");
+ document.querySelectorAll(".subject").forEach(b=>b.onclick=()=>selectSubject(b.dataset.sub));
+}
+function loadQuestion(){
+ const bank=banks[current].items; let idx;
+ if(used.size>=bank.length) used.clear();
+ const available=bank.map((_,i)=>i).filter(i=>!used.has(i));
+ idx=available[Math.floor(Math.random()*available.length)];used.add(idx);
+ currentItem=bank[idx];answered=false;translated=false;visualForSubject();
+ $("subjectTitle").textContent=current;$("subjectSub").textContent=banks[current].sub;
+ $("qcount").textContent=`Question ${asked+1} · ${current}`;
+ $("question").textContent=currentItem.q;$("hint").textContent="";
+ $("answers").innerHTML=shuffle(currentItem.a.map((v,i)=>({v,i}))).map(o=>`<button class="answer" data-i="${o.i}">${o.v}</button>`).join("");
+ document.querySelectorAll(".answer").forEach(b=>b.onclick=()=>choose(Number(b.dataset.i),b));
+ $("feedback").textContent="";$("feedback").className="feedback";
+ $("translateBtn").hidden=!["Dutch Phase 2","French Phase 2","Bulgarian · 6. клас"].includes(current);
+ $("translateBtn").textContent="Translate to English";
+}
+function choose(i,btn){
+ if(answered)return;answered=true;asked++;
+ const good=i===currentItem.c;if(good)correct++;
+ document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(Number(b.dataset.i)===currentItem.c)b.classList.add("correct");else if(b===btn&&!good)b.classList.add("wrong")});
+ $("feedback").textContent=(good?"✓ Correct! ":"✕ Not quite. ")+currentItem.e;$("feedback").className="feedback "+(good?"good":"bad");renderStats();
+}
+function renderStats(){
+ $("score").innerHTML=`${correct} <small>/ ${asked} correct</small>`;
+ $("bar").style.width=(asked?correct/asked*100:0)+"%";
+ $("accuracy").textContent=asked?`${Math.round(correct/asked*100)}% accuracy · ${asked} answered`:"Answer a question to start tracking.";
+ $("topics").innerHTML=banks[current].topics.map((t,i)=>`<div class="topic"><span>${t}</span><b>${["01","02","03","04","05"][i]||"•"}</b></div>`).join("");
+}
+$("nextBtn").onclick=()=>loadQuestion();
+$("refreshBtn").onclick=()=>loadQuestion();
+$("resetBtn").onclick=()=>{asked=0;correct=0;used.clear();renderStats();loadQuestion()};
+$("translateBtn").onclick=()=>{
+ if(!currentItem.en){$("feedback").textContent="English translation: "+currentItem.q;$("feedback").className="feedback";return}
+ if(!translated){$("question").textContent=currentItem.en;$("hint").textContent="English translation of the question";$("translateBtn").textContent="Show original";translated=true}
+ else{$("question").textContent=currentItem.q;$("hint").textContent="";$("translateBtn").textContent="Translate to English";translated=false}
+};
+
+$("railHome").onclick=()=>{showHome();setRailActive("railHome")};
+$("railClasses").onclick=showClasses;
+$("railProgress").onclick=()=>{setRailActive("railProgress");showProgress()};
+$("railSettings").onclick=()=>{setRailActive("railSettings");openOverlay("settingsOverlay")};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeOverlay(b.dataset.close));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeOverlay(o.id)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.open").forEach(o=>closeOverlay(o.id))});
+$("settingsReset").onclick=()=>{asked=0;correct=0;used.clear();renderStats();loadQuestion();closeOverlay("settingsOverlay");setRailActive("railClasses")};
+$("reduceMotion").onchange=e=>document.body.classList.toggle("reduce-motion",e.target.checked);
+$("homeBtn").onclick=()=>{showHome();setRailActive("railHome")};
+$("launchRandom").onclick=()=>{const names=Object.keys(banks);selectSubject(names[Math.floor(Math.random()*names.length)])};
+renderSubjects();buildHomeTiles();renderStats();loadQuestion();
+</script></body></html>
